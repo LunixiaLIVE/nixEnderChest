@@ -1,0 +1,33 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mixins]]
+    config = "nixenderchest.common.mixins.json"
+
+[[mods]]
+    modId = "nixenderchest"
+    version = "${version}"
+    displayName = "nixEnderChest"
+    description = "Expands the ender chest to 54 slots (double-chest size). Physical block stays the same; only the logical inventory grows."
+
+[[dependencies.nixenderchest]]
+    modId = "neoforge"
+    type = "required"
+    versionRange = "[21.11,)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.nixenderchest]]
+    modId = "minecraft"
+    type = "required"
+    versionRange = "[1.21.1,)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.nixenderchest]]
+    modId = "architectury"
+    type = "required"
+    versionRange = "*"
+    ordering = "NONE"
+    side = "BOTH"

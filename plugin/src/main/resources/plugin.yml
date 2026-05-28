@@ -1,0 +1,14 @@
+name: nixEnderChest
+version: '${version}'
+main: net.lunix.nixenderchest.NixEnderChestPaper
+api-version: '1.21'
+description: Expands the ender chest to 54 slots (double-chest size). Physical block stays the same; only the logical inventory grows.
+commands:
+  nixenderchest:
+    description: nixEnderChest admin commands
+    aliases: [ nec ]
+    usage: /nixenderchest [drain [player] [apply]]
+permissions:
+  nixenderchest.admin:
+    description: Access to nixEnderChest admin commands
+    default: op

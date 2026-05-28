@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "nixenderchest",
+  "version": "${version}",
+  "name": "nixEnderChest",
+  "description": "Expands the ender chest to 54 slots (double-chest size). Physical block stays the same; only the logical inventory grows.",
+  "authors": ["LunixiaLIVE"],
+  "contact": {
+    "sources": "https://github.com/LunixiaLIVE/nixEnderChest"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.lunix.nixenderchest.fabric.NixEnderChestFabric"
+    ]
+  },
+  "mixins": [
+    "nixenderchest.common.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "architectury": "*"
+  }
+}
