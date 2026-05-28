@@ -15,10 +15,8 @@ tasks.register("universalJar", Jar) {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     archiveFileName = "${archives_base_name}-${mod_version}_MC-${minecraft_version}-universal.jar"
     destinationDirectory = layout.buildDirectory.dir("libs")
-    doFirst {
-        from zipTree(project(":fabric").tasks.named("remapJar").get().archiveFile)
-        from zipTree(project(":neoforge").tasks.named("remapJar").get().archiveFile)
-    }
+    from { zipTree(project(":fabric").tasks.named("remapJar").get().archiveFile) }
+    from { zipTree(project(":neoforge").tasks.named("remapJar").get().archiveFile) }
 }
 
 tasks.named("build") { dependsOn "universalJar" }
