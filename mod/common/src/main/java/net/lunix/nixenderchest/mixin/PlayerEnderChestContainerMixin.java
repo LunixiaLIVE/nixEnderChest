@@ -12,7 +12,7 @@ public class PlayerEnderChestContainerMixin {
         method = "<init>()V",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/SimpleContainer;<init>(I)V")
     )
-    private int nec$expandSize(int original) {
+    private static int nec$expandSize(int original) {
         return 54;
     }
 }
