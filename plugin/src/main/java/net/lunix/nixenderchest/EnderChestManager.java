@@ -24,18 +24,54 @@ public class EnderChestManager {
 
     private static JavaPlugin plugin;
     private static File dataDir;
+    private static File configFile;
+    private static volatile boolean enabled = true;
     private static final Map<UUID, Inventory> open = new HashMap<>();
 
     public static void init(JavaPlugin p) {
         plugin = p;
         dataDir = new File(plugin.getDataFolder(), "data");
+        configFile = new File(plugin.getDataFolder(), "config.yml");
         if (!dataDir.exists() && !dataDir.mkdirs()) {
             plugin.getLogger().warning("Could not create data directory: " + dataDir.getAbsolutePath());
         }
+        loadConfig();
     }
 
     public static JavaPlugin plugin() {
         return plugin;
+    }
+
+    public static boolean isEnabled() {
+        return enabled;
+    }
+
+    public static void setEnabled(boolean state) {
+        enabled = state;
+        saveConfig();
+    }
+
+    private static void loadConfig() {
+        if (!configFile.exists()) {
+            saveConfig();
+            return;
+        }
+        try {
+            YamlConfiguration cfg = YamlConfiguration.loadConfiguration(configFile);
+            enabled = cfg.getBoolean("enabled", true);
+        } catch (Exception e) {
+            plugin.getLogger().warning("Failed to load config: " + e.getMessage());
+        }
+    }
+
+    private static void saveConfig() {
+        YamlConfiguration cfg = new YamlConfiguration();
+        cfg.set("enabled", enabled);
+        try {
+            cfg.save(configFile);
+        } catch (IOException e) {
+            plugin.getLogger().severe("Failed to save config: " + e.getMessage());
+        }
     }
 
     public static void openFor(Player player) {
@@ -126,7 +162,7 @@ public class EnderChestManager {
         for (int i = 0; i < VANILLA_SIZE; i++) {
             ItemStack s = (i < items.length) ? items[i] : null;
             list.add(s);
-            if (s != null && s.getType().isAir() == false) anyNonNull = true;
+            if (s != null && !s.getType().isAir()) anyNonNull = true;
         }
         if (!anyNonNull) {
             if (f.exists() && !f.delete()) {

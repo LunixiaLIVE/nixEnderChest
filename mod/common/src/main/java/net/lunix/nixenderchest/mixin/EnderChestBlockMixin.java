@@ -1,5 +1,7 @@
 package net.lunix.nixenderchest.mixin;
 
+import net.lunix.nixenderchest.NixEnderChestCommon;
+import net.lunix.nixenderchest.VanillaSizeView;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -53,10 +55,18 @@ public abstract class EnderChestBlockMixin {
             return;
         }
         container.setActiveChest(enderChestBE);
-        player.openMenu(new SimpleMenuProvider(
-            (id, inv, p) -> ChestMenu.sixRows(id, inv, container),
-            nec$TITLE
-        ));
+        if (NixEnderChestCommon.enabled) {
+            player.openMenu(new SimpleMenuProvider(
+                (id, inv, p) -> ChestMenu.sixRows(id, inv, container),
+                nec$TITLE
+            ));
+        } else {
+            VanillaSizeView view = new VanillaSizeView(container);
+            player.openMenu(new SimpleMenuProvider(
+                (id, inv, p) -> ChestMenu.threeRows(id, inv, view),
+                nec$TITLE
+            ));
+        }
         player.awardStat(Stats.OPEN_ENDERCHEST);
         if (level instanceof ServerLevel serverLevel) {
             PiglinAi.angerNearbyPiglins(serverLevel, player, true);

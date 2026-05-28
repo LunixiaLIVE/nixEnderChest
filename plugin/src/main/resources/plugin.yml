@@ -7,7 +7,7 @@ commands:
   nixenderchest:
     description: nixEnderChest admin commands
     aliases: [ nec ]
-    usage: /nixenderchest [drain [player] [apply]]
+    usage: /nixenderchest [status|enable|disable|drain [player]]
 permissions:
   nixenderchest.admin:
     description: Access to nixEnderChest admin commands

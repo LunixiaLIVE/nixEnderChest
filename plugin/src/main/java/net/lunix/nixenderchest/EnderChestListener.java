@@ -37,6 +37,11 @@ public class EnderChestListener implements Listener {
             return;
         }
 
+        if (!EnderChestManager.isEnabled()) {
+            // Disabled mode: let vanilla open the real 27-slot ender chest. Stored upper-27 stays on disk.
+            return;
+        }
+
         event.setCancelled(true);
         EnderChestManager.openFor(player);
     }
